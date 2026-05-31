@@ -1,0 +1,21 @@
+# Node dependencies
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Python virtual environment
+venv/
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+
+# Logs and system backups
+*.log
+static_backup/
+
+# OS metadata
+.DS_Store
+Thumbs.db

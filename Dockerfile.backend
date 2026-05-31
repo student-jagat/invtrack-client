@@ -1,0 +1,23 @@
+FROM python:3.11-slim
+
+# Set working directory inside container
+WORKDIR /workspace
+
+# Install system utilities needed for building Postgres tools
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    libpq-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy python dependencies and install
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy the FastAPI codebase folder
+COPY app /workspace/app
+
+# Expose backend REST port
+EXPOSE 8000
+
+# Run FastAPI gateway server on Uvicorn
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
